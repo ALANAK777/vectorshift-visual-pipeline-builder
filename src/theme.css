@@ -1,0 +1,488 @@
+/* theme.css
+   Design system for the VectorShift-style pipeline builder.
+   Tokens derived from the VectorShift product UI (light theme, purple accent).
+   See /ui-reference and plan.md "Part 2 -> Design tokens".
+   -------------------------------------------------------------------------- */
+
+:root {
+  --canvas-bg: #f7f8fa;
+  --canvas-dot: #d9dce3;
+
+  --node-bg: #ffffff;
+  --node-border: #e5e7eb;
+  --node-shadow: 0 1px 3px rgba(16, 24, 40, 0.1), 0 1px 2px rgba(16, 24, 40, 0.06);
+  --node-shadow-hover: 0 4px 12px rgba(16, 24, 40, 0.12);
+  --node-radius: 12px;
+
+  --title-text: #1f2937;
+  --muted-text: #6b7280;
+  --pill-bg: #eef0f5;
+
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-soft: #f0edfb;
+  --tab-active: #2563eb;
+  --run-green: #16a34a;
+  --run-green-hover: #15803d;
+
+  --error-text: #dc2626;
+  --error-bg: #fef2f2;
+
+  --field-border: #d1d5db;
+  --field-focus: rgba(124, 58, 237, 0.18);
+
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ----- App shell ----- */
+.vs-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: var(--font);
+  color: var(--title-text);
+  background: var(--canvas-bg);
+}
+
+.vs-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--node-border);
+}
+.vs-breadcrumb {
+  font-size: 13px;
+  color: var(--muted-text);
+}
+.vs-breadcrumb b { color: var(--title-text); }
+.vs-topbar__title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ----- Toolbar (node palette) ----- */
+.vs-toolbar {
+  background: #fff;
+  border-bottom: 1px solid var(--node-border);
+  padding: 10px 20px 14px;
+}
+.vs-toolbar__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 280px;
+  padding: 7px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  color: var(--muted-text);
+}
+.vs-toolbar__search input {
+  border: none;
+  outline: none;
+  font-size: 13px;
+  width: 100%;
+  background: transparent;
+}
+.vs-tabs {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--node-border);
+}
+.vs-tab {
+  padding: 6px 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted-text);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.vs-tab:hover { color: var(--title-text); }
+.vs-tab--active {
+  color: var(--tab-active);
+  border-bottom-color: var(--tab-active);
+}
+.vs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Draggable node chip */
+.vs-chip-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 78px;
+  height: 64px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--node-border);
+  border-radius: 10px;
+  cursor: grab;
+  transition: box-shadow 0.15s, transform 0.05s, border-color 0.15s;
+}
+.vs-chip-node:hover {
+  box-shadow: var(--node-shadow-hover);
+  border-color: #c4b5fd;
+}
+.vs-chip-node:active { cursor: grabbing; transform: scale(0.97); }
+.vs-chip-node__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  line-height: 1;
+}
+.vs-chip-node__label { font-size: 12px; color: var(--title-text); }
+
+/* ----- Canvas ----- */
+.vs-canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+.react-flow__attribution { display: none; }
+
+/* ----- Node card ----- */
+.vs-node {
+  position: relative;
+  min-width: 240px;
+  background: var(--node-bg);
+  border: 1px solid var(--node-border);
+  border-radius: var(--node-radius);
+  box-shadow: var(--node-shadow);
+  font-family: var(--font);
+  overflow: visible;
+}
+.react-flow__node.selected .vs-node {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--field-focus), var(--node-shadow);
+}
+.vs-node__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 6px;
+}
+.vs-node__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  line-height: 1;
+}
+.vs-node__title {
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+}
+.vs-node__controls {
+  display: flex;
+  gap: 6px;
+  color: var(--muted-text);
+}
+.vs-node__controls button {
+  border: none;
+  background: none;
+  color: var(--muted-text);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px;
+  border-radius: 4px;
+}
+.vs-node__controls button:hover { background: var(--pill-bg); color: var(--title-text); }
+.vs-node__desc {
+  padding: 0 12px 8px;
+  font-size: 11px;
+  color: var(--muted-text);
+}
+.vs-node__body {
+  padding: 4px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ----- Fields ----- */
+.vs-field { display: flex; flex-direction: column; gap: 4px; }
+.vs-field__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.vs-field__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--title-text);
+}
+.vs-field__link {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.vs-input,
+.vs-select,
+.vs-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  font-size: 13px;
+  font-family: var(--font);
+  color: var(--title-text);
+  background: #fff;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.vs-input:focus,
+.vs-select:focus,
+.vs-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--field-focus);
+}
+.vs-textarea { resize: none; overflow: hidden; line-height: 1.4; min-height: 38px; }
+
+.vs-pill {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--title-text);
+  background: var(--pill-bg);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  outline: none;
+  text-align: center;
+}
+.vs-pill:focus { border-color: var(--accent); background: #fff; }
+
+.vs-display { font-size: 13px; color: var(--muted-text); }
+
+/* Toggle switch */
+.vs-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.vs-toggle {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.vs-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.vs-toggle--on { background: var(--accent); }
+.vs-toggle--on::after { transform: translateX(18px); }
+
+/* Suggestion callout + error bar */
+.vs-callout {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  border-radius: 8px;
+}
+.vs-error {
+  display: flex;
+  gap: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--error-text);
+  background: var(--error-bg);
+  border-radius: 8px;
+}
+
+/* Variable hint chips (Text node) */
+.vs-varhints { display: flex; flex-wrap: wrap; gap: 6px; }
+.vs-varhint {
+  font-size: 11px;
+  font-family: source-code-pro, Menlo, monospace;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* ----- Handles ----- */
+.vs-handle {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transition: transform 0.1s;
+}
+.vs-handle:hover { transform: scale(1.35); }
+
+/* ----- Buttons ----- */
+.vs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  color: #fff;
+  background: var(--run-green);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+.vs-btn:hover { background: var(--run-green-hover); }
+.vs-btn:disabled { opacity: 0.6; cursor: default; }
+
+/* ----- Result modal ----- */
+@keyframes vs-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vs-pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.vs-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.5);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: vs-fade-in 0.15s ease;
+}
+.vs-modal {
+  position: relative;
+  width: 384px;
+  max-width: 92vw;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 24px 48px rgba(16, 24, 40, 0.24);
+  font-family: var(--font);
+  animation: vs-pop-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.vs-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--muted-text);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.vs-modal__close:hover { background: var(--pill-bg); color: var(--title-text); }
+
+.vs-modal__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-right: 24px;
+}
+.vs-modal__badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.vs-modal__badge--err { background: var(--error-bg); color: var(--error-text); }
+.vs-modal__title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 1px 0 0;
+  color: var(--title-text);
+}
+.vs-modal__sub {
+  font-size: 13px;
+  color: var(--muted-text);
+  margin: 3px 0 0;
+}
+
+.vs-stats { display: flex; gap: 12px; margin-bottom: 14px; }
+.vs-stat {
+  flex: 1;
+  text-align: center;
+  padding: 16px 10px;
+  background: var(--canvas-bg);
+  border: 1px solid var(--node-border);
+  border-radius: 12px;
+}
+.vs-stat__num { font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; }
+.vs-stat__label {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  margin-top: 6px;
+}
+.vs-dag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.vs-dag--yes { background: #ecfdf5; color: #047857; }
+.vs-dag--no { background: var(--error-bg); color: var(--error-text); }
+
+.vs-modal .vs-error { margin-bottom: 20px; }
+.vs-modal__footer { display: flex; justify-content: flex-end; }
+.vs-modal__btn {
+  padding: 9px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.vs-modal__btn:hover { background: var(--accent-hover); }
